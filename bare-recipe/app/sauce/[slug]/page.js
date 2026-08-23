@@ -90,17 +90,17 @@ export async function generateStaticParams() {
 
 export default async function SauceDetail({ params}) {
   const {slug}  = await params;  
-        const query = `*[_type == "sauce" && slug.current == $slug][0]{
-          ...,
-            slug,
-            image{
-            ...,
-            asset->
-          },
-        }`;
+
+  const query = `*[_type == "sauce" && slug.current == $slug][0]{
+    ...,
+      slug,
+      image{
+      ...,
+      asset->
+    },
+  }`;
        
   const sauce = await client.fetch(query, { slug });
-  
   if (!sauce) {
     return (
     <p>Loading...
@@ -108,6 +108,47 @@ export default async function SauceDetail({ params}) {
     </p>
     );
   }
+  const imageUrl = recipe.image
+  ? urlForOG(recipe.image).width(1200).height(1200).url()
+  : null;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "name": sauce.title,
+  "image":  imageUrl,  
+  "description": sauce.snippet || "",
+  "author": {
+    "@type": "Organization",
+    "name": "Bare Recipe",
+  },
+  ...(sauce.prepTime != null && {
+    "prepTime": `PT${Number(sauce.prepTime)}M`,
+  }),
+  ...(sauce.cookTime != null && {
+    "cookTime": `PT${Number(sauce.cookTime)}M`,
+  }),
+  ...(sauce.prepTime != null && recipe.cookTime != null && {
+    "totalTime": `PT${
+      Number(recipe.prepTime) + Number(recipe.cookTime)
+    }M`,
+  }),
+  ...(sauce.ingredients?.length && {
+    "recipeIngredient": sauce.ingredients.map(
+      (ingredient) =>
+        `${ingredient.amount || ""} ${
+          ingredient.measurement || ""
+        } ${ingredient.name || ""}`.trim()
+    ),
+  }),
+  ...(sauce.instructions?.length && {
+    "recipeInstructions": sauce.instructions.map((step, index) => ({
+      "@type": "HowToStep",
+      "position": index + 1,
+      "text": step,
+    })),
+  }),
+};
 
   return (
     <>
