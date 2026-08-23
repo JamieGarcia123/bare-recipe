@@ -28,7 +28,41 @@ export async function generateMetadata() {
       follow: true,
     },
   };
+  
 }
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://bare-recipe.com/#organization",
+      "name": "Bare Recipe",
+      "url": "https://bare-recipe.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://bare-recipe.com/blank-recipe.jpg"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://bare-recipe.com/#website",
+      "url": "https://bare-recipe.com/",
+      "name": "Bare Recipe",
+      "description": "Easy recipes for you or your family without the annoying ads, frills, or stories.",
+      "publisher": {
+        "@id": "https://bare-recipe.com/#organization"
+      }
+    }
+  ]
+};
 export default function Home() {
-  return <HomeClient/>
+  return 
+  <>
+  <script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{
+      __html: JSON.stringify(jsonLd),
+    }} />
+    <HomeClient />
+  </>
 }
