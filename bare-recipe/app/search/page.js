@@ -9,10 +9,10 @@ export async function generateMetadata() {
 
   return {
     title: 'Search Our Easy Recipes | Bare Recipe',
-    description: 'Easy recipes for you or your family without the annoying ads, frills, stories.',
+    description: 'Meal recipes and sauce recipes, try our beginner filter, low-carb, or start typing by ingredients.',
     openGraph: {
       title: 'Search Our Easy Recipes | Bare Recipe',
-      description: 'Easy recipes for you or your family without the annoying ads, frills, stories.',
+    description: 'Meal recipes and sauce recipes, try our beginner filter, low-carb, or start typing by ingredients.',
       images: [
         {
           url: ogImage,

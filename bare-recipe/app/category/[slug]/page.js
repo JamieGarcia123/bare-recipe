@@ -9,25 +9,24 @@ const categoryMap = {
   beginner: {
     label: 'Beginner',
     seoTitle: 'Easy Beginner Recipes',
-    seoDescription:
-      'Simple, easy recipes for beginners with step-by-step instructions and minimal ingredients.',
+       seoDescription: 'Recipes for beginners, wether your never tried to cook or just dont have the techniques down, give these a try!',
   },
     'beginner-recipes': {      label: 'Beginner',
     seoTitle: 'Easy Beginner Recipes',
-    seoDescription: 'Simple recipes for beginners.',
+    seoDescription: 'Recipes for beginners, wether your never tried to cook or just dont have the techniques down, give these a try!',
   },
 
   'sweet-treat': {
     label: 'Sweet Treat',
     seoTitle: 'Easy Dessert Recipes & Sweet Treats',
     seoDescription:
-      'Quick and easy dessert recipes, from cookies to no-bake treats.',
+      'Easy dessert recipes to please any craving from cookies to no-bake treats, check these recipe out.',
   },
   'quick-dinner': {
     label: 'Quick Dinner',
     seoTitle: 'Easy Recipes Under 30 Minutes',
     seoDescription:
-      'Quick and easy recipes you can make in under 30 minutes. Perfect for busy weeknights.',
+      'Quick and easy recipes you can make in under 30 minutes. Perfect for busy weeknights, or lazy weekends.',
   },
 };
 
