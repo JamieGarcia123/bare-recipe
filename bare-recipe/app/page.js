@@ -7,7 +7,7 @@ export async function generateMetadata() {
   const ogImage = FALLBACK_IMAGE;
 
   return {
-    title: 'Bare Recipe - No ads, No nonsense recipe search site!',
+    title: 'Home Cooked Meals From Easy Recipes | Bare Recipe',
     description: 'Easy recipes for you or your family without the annoying ads, frills, stories.',
     openGraph: {
       title: 'Bare Recipe',
