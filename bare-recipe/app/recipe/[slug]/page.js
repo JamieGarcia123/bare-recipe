@@ -111,14 +111,14 @@ export default async function Detail({ params }) {
     );
   }
 const imageUrl = recipe.image
-  ? urlFor(recipe.image).width(1200).height(1200).url()
+  ? urlForOG(recipe.image).width(1200).height(1200).url()
   : null;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Recipe",
   "name": recipe.title,
-  "image": imageUrl,   
+  "image":  imageUrl,  
   "description": recipe.snippet || "",
   "author": {
     "@type": "Organization",
