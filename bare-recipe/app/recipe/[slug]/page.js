@@ -118,7 +118,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Recipe",
   "name": recipe.title,
-  "image": recipe?.image?.asset,   
+  "image": imageUrl,   
   "description": recipe.snippet || "",
   "author": {
     "@type": "Organization",
