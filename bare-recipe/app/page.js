@@ -30,7 +30,9 @@ export async function generateMetadata() {
   };
   
 }
-const jsonLd = {
+
+export default function Home() {
+  const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -55,7 +57,6 @@ const jsonLd = {
     }
   ]
 };
-export default function Home() {
   return 
   <>
   <script
