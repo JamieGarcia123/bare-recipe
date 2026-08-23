@@ -108,8 +108,8 @@ export default async function SauceDetail({ params}) {
     </p>
     );
   }
-  const imageUrl = recipe.image
-  ? urlForOG(recipe.image).width(1200).height(1200).url()
+  const imageUrl = sauce.image
+  ? urlForOG(sauce.image).width(1200).height(1200).url()
   : null;
 
 const jsonLd = {
