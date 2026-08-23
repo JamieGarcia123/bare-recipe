@@ -128,9 +128,9 @@ const jsonLd = {
   ...(sauce.cookTime != null && {
     "cookTime": `PT${Number(sauce.cookTime)}M`,
   }),
-  ...(sauce.prepTime != null && recipe.cookTime != null && {
+  ...(sauce.prepTime != null && sauce.cookTime != null && {
     "totalTime": `PT${
-      Number(recipe.prepTime) + Number(recipe.cookTime)
+      Number(sauce.prepTime) + Number(sauce.cookTime)
     }M`,
   }),
   ...(sauce.ingredients?.length && {
@@ -152,7 +152,12 @@ const jsonLd = {
 
   return (
     <>
-
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(jsonLd),
+      }}
+    />
       <Hero title={sauce.title} imageUrl={detailImage} showTitle={false}/>
       <section className="section-grid">
         <div className="sectionCol1">
