@@ -57,7 +57,7 @@ export default function Home() {
     }
   ]
 };
-  return 
+  return (
   <>
   <script
     type="application/ld+json"
@@ -66,4 +66,5 @@ export default function Home() {
     }} />
     <HomeClient />
   </>
+  )
 }
