@@ -87,7 +87,7 @@ export async function generateStaticParams() {
 export default async function Detail({ params }) {
   const {slug}  = await params;
 
-  const query = `*[_type == "cookingTips" && slug.current == $slug][0]{
+  const query = `*[_type == "cookingTips" && slug.current == $slug][0] {
     ...,
     slug,
   }`;

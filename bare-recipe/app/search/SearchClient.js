@@ -22,7 +22,7 @@ function SearchClient() {
   const itemsPerPage = 9;
   const [activeCat, setActiveCat] = useState(null);
   const [loading, setLoading] = useState(true);
-
+const [showFilters, setShowFilters] = useState(false);
 
    
   // Fetch recipes & sauces once
@@ -103,11 +103,11 @@ function SearchClient() {
       <Head>
         <meta name="keywords" content="find recipes, leftover ingredient recipes, recipe finder, easy recipe, kid friendly recipes, simple recipes, search recipes by ingredients" />       
         <meta property="og:image" content={ogImageUrl} />
-        <meta property="title" content="Recipe Search - Find Recipes by Ingredients or Category"/>
+        <meta property="og:title" content="Recipe Search - Find Recipes by Ingredients or Category"/>
         <meta property="og:description" content="Find recipes by searching ingredients you have, filter by category, or just browse around! " />
         <meta name="description" content="Find recipes by searching ingredients you have, filter by category, or just browse around! " />
       </Head>
-      <Hero imageUrl={heroUrl} showTitle={true} title={"Let's EAT!"}  subText="Enter ingredients you may have on hand or want to use more and we will load recipes relevant to those! Not sure what to search click on a category and find some inspiration!!"
+      <Hero imageUrl={heroUrl} showTitle={true} title={"Search our easy recipes!"}  subText="Enter ingredients you may have on hand or want to use more and we will load recipes relevant to those! Not sure what to search click on a category and find some inspiration!!"
  />
 
       <section className="search-input-container">
@@ -123,28 +123,39 @@ function SearchClient() {
           {showSauces ? 'View Recipes' : 'View Sauces'}
         </button>
       </section>
+{!showSauces && (
+  <section className="filter-input-container">
 
-      {!showSauces && (
-        <section className="filter-input-container">
-          <div className="cat-filter">
-            {categories.map((c) => (
-              <button
-                key={c}
-                className={`tag-btn ${activeCat === c ? 'active' : ''}`}
-                onClick={() => handleCatClick(c)}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-          {activeCat && (
-            <button className="clear-btn" onClick={clearCat}>
-              ✕ Clear
-            </button>
-          )}
-        </section>
-      )}
+    <button
+      className="filter-toggle"
+      onClick={() => setShowFilters(!showFilters)}
+    >
+      FILTER BY CATEGORY
+      {/* <span>{showFilters ? '▲' : '▼'}</span> */}
+    </button>
 
+    {/* {showFilters && ( */}
+      <div className="cat-filter">
+        {categories.map((c) => (
+          <button
+            key={c}
+            className={`tag-btn ${activeCat === c ? 'active' : ''}`}
+            onClick={() => handleCatClick(c)}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+    {/* )} */}
+
+    {activeCat && (
+      <button className="clear-btn" onClick={clearCat}>
+        ✕ Clear
+      </button>
+    )}
+
+  </section>
+)}
       <section className="results-grid">
         {loading ? (
           <p>Loading...</p>

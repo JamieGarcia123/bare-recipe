@@ -9,6 +9,8 @@
     justify-content: space-around;
     padding: 20px 0px;
     margin: auto;
+            position: relative;
+        top: -130px;
 }
 
 .search-input-container label{
@@ -21,6 +23,7 @@
     padding: 15px;
     border: 1px solid gray;
     border-radius: 16px;
+    height: 40px;
 }
 .filter-input-container{
     max-width: 1200px;
@@ -29,6 +32,8 @@
     justify-content: start;
     padding: 20px 0px;
     margin: auto;
+     position: relative;
+        top: -130px;
     align-items: center;
 }
 button{
@@ -63,7 +68,36 @@ button{
     box-shadow: 0 0 6px 4px rgba(201, 123, 99, 0.7);
     transform: translateY(-1px); 
 } */
+.filter-toggle {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .cat-filter {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 8px 4px 12px;
+    scrollbar-width: none;
+  }
 
+  .cat-filter::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tag-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
 .cat-filter{
     display: flex;
     flex-direction: row;
@@ -101,6 +135,8 @@ button{
     max-width: 1200px;
     width: 100%;
     margin: auto; 
+     position: relative;
+        top: -130px;
 }
 .pagination {
   display: flex;

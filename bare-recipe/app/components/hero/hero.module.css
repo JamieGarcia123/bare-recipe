@@ -24,6 +24,9 @@
     max-width: 800px;
     text-align: center;
 }
+.grid1Col h1{
+  color: var(--color-white)
+}
 .grid1Col p{
   color: var(--color-white);
 }
