@@ -22,6 +22,12 @@ export default {
       validation: Rule => Rule.required(),
     },
     {
+      name: 'seoKeywords',
+      title: 'SEO Keywords',
+      type: 'string',
+      validation: Rule => Rule.required(),
+    },
+    {
       name: 'slug',
       title: 'Slug',
       type: 'slug',

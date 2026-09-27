@@ -124,6 +124,7 @@ const jsonLd = {
     "@type": "Organization",
     "name": "Bare Recipe",
   },
+  "keywords": recipe.keywords,
   ...(recipe.prepTime != null && {
     "prepTime": `PT${Number(recipe.prepTime)}M`,
   }),
