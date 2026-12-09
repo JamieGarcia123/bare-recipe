@@ -56,7 +56,7 @@ export async function generateMetadata({ params }) {
     title: recipe?.seoTitle || 'Bare Recipe',
     description: recipe?.seoDescription || 'Easy recipes without the annoying ads',
     openGraph: {
-      type: 'article',
+      type: 'website',
       title: recipe?.seoTitle || 'Bare Recipe',
       url: `https://bare-recipe.com/recipe/${slug}/`,
       description: recipe?.seoDescription || 'Easy recipes without the annoying ads',
