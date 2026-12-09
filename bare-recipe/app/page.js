@@ -1,11 +1,10 @@
-import type { Metadata } from 'next';
 import HomeClient from './home/HomeClient';
 
 const SITE = 'https://bare-recipe.com';
 const DESCRIPTION =
   'Easy recipes for you or your family without the annoying ads, frills, or stories.';
 
-export const metadata: Metadata = {
+export const metadata = {
   title: 'Home Cooked Meals From Easy Recipes | Bare Recipe',
   description: DESCRIPTION,
   openGraph: {
