@@ -1,70 +1,54 @@
-import HomeClient from "./home/HomeClient"
+import type { Metadata } from 'next';
+import HomeClient from './home/HomeClient';
 
-export async function generateMetadata() {
+const SITE = 'https://bare-recipe.com';
+const DESCRIPTION =
+  'Easy recipes for you or your family without the annoying ads, frills, or stories.';
 
-  const FALLBACK_IMAGE ='https://bare-recipe.com/blank-recipe.jpg';
-
-  const ogImage = FALLBACK_IMAGE;
-
-  return {
+export const metadata: Metadata = {
+  title: 'Home Cooked Meals From Easy Recipes | Bare Recipe',
+  description: DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    url: `${SITE}/`,
+    siteName: 'Bare Recipe',
     title: 'Home Cooked Meals From Easy Recipes | Bare Recipe',
-    description: 'Easy recipes for you or your family without the annoying ads, frills, stories.',
-    openGraph: {
-      title: 'Bare Recipe',
-      description: 'Easy recipes for you or your family without the annoying ads, frills, stories.',
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-        },
-      ],
-    },
-    alternates: {
-      canonical: 'https://bare-recipe.com/',
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  };
-  
-}
+    description: DESCRIPTION,
+    images: [{ url: `${SITE}/blank-recipe.jpg`, width: 1200, height: 630 }],
+  },
+  alternates: { canonical: `${SITE}/` },
+  robots: { index: true, follow: true },
+};
 
 export default function Home() {
   const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://bare-recipe.com/#organization",
-      "name": "Bare Recipe",
-      "url": "https://bare-recipe.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://bare-recipe.com/blank-recipe.jpg"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://bare-recipe.com/#website",
-      "url": "https://bare-recipe.com/",
-      "name": "Bare Recipe",
-      "description": "Easy recipes for you or your family without the annoying ads, frills, or stories.",
-      "publisher": {
-        "@id": "https://bare-recipe.com/#organization"
-      }
-    }
-  ]
-};
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE}/#organization`,
+        name: 'Bare Recipe',
+        url: `${SITE}/`,
+        logo: { '@type': 'ImageObject', url: `${SITE}/blank-recipe.jpg` },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE}/#website`,
+        url: `${SITE}/`,
+        name: 'Bare Recipe',
+        description: DESCRIPTION,
+        publisher: { '@id': `${SITE}/#organization` },
+      },
+    ],
+  };
+
   return (
-  <>
-  <script
-    type="application/ld+json"
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify(jsonLd),
-    }} />
-    <HomeClient />
-  </>
-  )
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <HomeClient />
+        </>
+  );
 }

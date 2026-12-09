@@ -8,7 +8,11 @@ export async function generateMetadata() {
   const ogImage = FALLBACK_IMAGE;
 
   return {
+          type: 'website',
+
     title: 'Search Our Easy Recipes | Bare Recipe',
+          url: 'https://bare-recipe.com/search/',
+
     description: 'Meal recipes and sauce recipes, try our beginner filter, low-carb, or start typing by ingredients.',
     openGraph: {
       title: 'Search Our Easy Recipes | Bare Recipe',

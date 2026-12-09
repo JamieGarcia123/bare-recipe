@@ -7,6 +7,8 @@ export async function generateMetadata() {
   const ogImage = FALLBACK_IMAGE;
 
   return {
+          type: 'website',
+      url: 'https://bare-recipe.com/blogs/',
     title: 'Home Cooking Tips, Guides, Ideas and More!',
     description: 'Easy recipes for you or your family without the annoying ads, frills, stories.',
     openGraph: {

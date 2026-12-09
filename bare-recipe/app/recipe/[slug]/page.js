@@ -55,9 +55,10 @@ export async function generateMetadata({ params }) {
   return {
     title: recipe?.seoTitle || 'Bare Recipe',
     description: recipe?.seoDescription || 'Easy recipes without the annoying ads',
-    url: `https://bare-recipe.com/recipe/${slug}/`,
     openGraph: {
+      type: 'article',
       title: recipe?.seoTitle || 'Bare Recipe',
+      url: `https://bare-recipe.com/recipe/${slug}/`,
       description: recipe?.seoDescription || 'Easy recipes without the annoying ads',
       images: [
         {
